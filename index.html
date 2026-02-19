@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: bisque;
+    }
+    .ingredients {
+      display: flex;
+      gap: 100px;
+      text-align: start;
+    }
+    .ingre p {
+      text-decoration: dotted;
+    }
+    .container {
+      background-color: white;
+      width: 500px;
+      text-align: center;
+      border-radius: 10px;
+      height: auto;
+      padding-top: 20px;
+    }
+    input {
+      border: 0;
+      padding: 10px;
+      border-bottom: solid 2px black;
+      font-weight: 600;
+    }
+    button {
+      background-color: burlywood;
+      color: black;
+      border: 0;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    .cards {
+      display: flex;
+      flex-direction: column;
+      width: 400px;
+      padding-left: 50px;
+      padding-top: 50px;
+    }
+    .card {
+      display: flex;
+      position: relative;
+      flex-direction: column;
+      width: 400px;
+    }
+    .card img {
+      width: 300px;
+      padding-left: 50px;
+      height: 300px;
+      border-radius: 10px;
+      padding-bottom: 50px;
+    }
+
+    #card.active {
+      display: none;
+    }
+    .h1-and-p {
+      position: absolute;
+      background-color: beige;
+      border-radius: 10px;
+      top: 200px;
+      width: 400px;
+    }
+    #card.active {
+      display: none;
+    }
+  </style>
+  <body>
+    <div class="container" id="container">
+      <input type="text" class="input" placeholder="Type here..." />
+      <button>click me</button>
+      <div class="cards" id="cards"></div>
+      <button class="button">view resipe</button>
+    </div>
+  </body>
+  <script>
+    const btn = document.querySelector("button");
+    const input = document.querySelector("input");
+    const cards = document.querySelector(".cards");
+    const URL = `https://www.themealdb.com/api/json/v1/1/search.php?s=`;
+
+    async function name() {
+      const promise = await fetch(URL);
+      const data = await promise.json();
+      console.log(data);
+      const box = document.createElement("div");
+      for (let i = 0; i < data.meals.length; i++) {
+        if (input.value.toLowerCase() === data.meals[i].strMeal.toLowerCase()) {
+          box.innerHTML = `
+           <div class="card" id='card'>
+            <img src="${data.meals[i].strMealThumb}" alt="" />
+            <div class='h1-and-p'>
+
+           <h1 class='h1-card'>${data.meals[i].strMeal}</h1>
+           <p>${data.meals[i].strArea}</p>
+           <p>${data.meals[i].strCategory}</p>
+
+           </div>
+           <div class="ingredients">
+               <div class='ingre'>
+
+             <p>${data.meals[i].strIngredient1}</p>
+             <p>${data.meals[i].strIngredient2}</p>
+             <p>${data.meals[i].strIngredient3}</p>
+             <p>${data.meals[i].strIngredient4}</p>
+             <p>${data.meals[i].strIngredient5}</p>
+             <p>${data.meals[i].strIngredient6}</p>
+             <p>${data.meals[i].strIngredient7}</p>
+             <p>${data.meals[i].strIngredient8}</p>
+             <p>${data.meals[i].strIngredient9}</p>
+             <p>${data.meals[i].strIngredient10}</p>
+             </div>
+             <div class='dients'>
+             <p>${data.meals[i].strIngredient11}</p>
+             <p>${data.meals[i].strIngredient12}</p>
+             <p>${data.meals[i].strIngredient13}</p>
+             <p>${data.meals[i].strIngredient14}</p>
+             <p>${data.meals[i].strIngredient15}</p>
+             <p>${data.meals[i].strIngredient16}</p>
+             <p>${data.meals[i].strIngredient17}</p>
+             <p>${data.meals[i].strIngredient18}</p>
+             <p>${data.meals[i].strIngredient19}</p>
+             <p>${data.meals[i].strIngredient20}</p>
+             </div>
+           </div>
+
+         </div>
+           `;
+        }
+
+        cards.appendChild(box);
+      }
+    }
+    async function name1() {
+      const promise1 = await fetch(URL);
+      const data1 = await promise1.json();
+
+      const box1 = document.createElement("div");
+      document.getElementById("card").classList.toggle("active");
+      for (let j = 0; j < data1.meals.length; j++) {
+        if (
+          input.value.toLowerCase() === data1.meals[j].strMeal.toLowerCase()
+        ) {
+          box1.innerHTML = `
+         <p>${data1.meals[j].strInstructions}</p>
+         `;
+        }
+
+        cards.appendChild(box1);
+      }
+    }
+    btn.addEventListener("click", name);
+    const view = document.querySelector(".button");
+    view.addEventListener("click", name1);
+  </script>
+</html>
